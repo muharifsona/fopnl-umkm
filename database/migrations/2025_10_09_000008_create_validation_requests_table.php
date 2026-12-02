@@ -9,7 +9,7 @@ return new class extends Migration {
         Schema::create('validation_requests', function (Blueprint $t) {
             $t->id();
             $t->foreignId('product_id')->constrained()->cascadeOnDelete();
-            $t->foreignId('submitted_by')->nullable() // ← tambahkan nullable()
+            $t->foreignId('submitted_by')->nullable()
             ->constrained('users')
             ->nullOnDelete();
             $t->foreignId('assigned_admin')->nullable()

@@ -3,82 +3,72 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Ingredient;
-use App\Models\IngredientNutrition;
+use Illuminate\Support\Facades\DB;
 
+/**
+ * Data tabel `ingredient_nutritions` sesuai dump fopnl_umkm.sql.
+ */
 class IngredientNutritionSeeder extends Seeder
 {
     public function run(): void
     {
-        $nutritions = [
-            'Tepung Terigu' => [
-                'energy' => 364, 'protein' => 10, 'fat' => 1, 'carbs' => 76, 'sugar' => 0.3, 'sodium' => 2
-            ],
-            'Gula Pasir' => [
-                'energy' => 387, 'protein' => 0, 'fat' => 0, 'carbs' => 100, 'sugar' => 100, 'sodium' => 1
-            ],
-            'Cokelat Bubuk' => [
-                'energy' => 228, 'protein' => 20, 'fat' => 13, 'carbs' => 58, 'sugar' => 1.8, 'sodium' => 21
-            ],
-            'Telur Ayam' => [
-                'energy' => 155, 'protein' => 13, 'fat' => 11, 'carbs' => 1.1, 'sugar' => 1.1, 'sodium' => 124
-            ],
-            'Mentega' => [
-                'energy' => 717, 'protein' => 0.9, 'fat' => 81, 'carbs' => 0.1, 'sugar' => 0.1, 'sodium' => 11
-            ],
-            'Pisang Ambon' => [
-                'energy' => 89, 'protein' => 1.1, 'fat' => 0.3, 'carbs' => 23, 'sugar' => 12, 'sodium' => 1
-            ],
-            'Tepung Panir' => [
-                'energy' => 395, 'protein' => 13, 'fat' => 5, 'carbs' => 70, 'sugar' => 5, 'sodium' => 800
-            ],
-            'Keju Parut' => [
-                'energy' => 402, 'protein' => 25, 'fat' => 33, 'carbs' => 1.3, 'sugar' => 0.5, 'sodium' => 620
-            ],
-            'Minyak Goreng' => [
-                'energy' => 884, 'protein' => 0, 'fat' => 100, 'carbs' => 0, 'sugar' => 0, 'sodium' => 0
-            ],
-            'Kentang Rebus' => [
-                'energy' => 87, 'protein' => 1.9, 'fat' => 0.1, 'carbs' => 20, 'sugar' => 0.8, 'sodium' => 6
-            ],
-            'Ragi Instan' => [
-                'energy' => 325, 'protein' => 40, 'fat' => 7, 'carbs' => 41, 'sugar' => 0, 'sodium' => 51
-            ],
-            'Ikan Roa Asap' => [
-                'energy' => 290, 'protein' => 58, 'fat' => 4, 'carbs' => 0, 'sugar' => 0, 'sodium' => 210
-            ],
-            'Cabai Merah' => [
-                'energy' => 40, 'protein' => 2, 'fat' => 0.4, 'carbs' => 9, 'sugar' => 5, 'sodium' => 7
-            ],
-            'Bawang Merah' => [
-                'energy' => 40, 'protein' => 1.1, 'fat' => 0.1, 'carbs' => 9, 'sugar' => 4.2, 'sodium' => 4
-            ],
-            'Garam' => [
-                'energy' => 0, 'protein' => 0, 'fat' => 0, 'carbs' => 0, 'sugar' => 0, 'sodium' => 38758
-            ],
-            'Singkong' => [
-                'energy' => 160, 'protein' => 1.4, 'fat' => 0.3, 'carbs' => 38, 'sugar' => 1.7, 'sodium' => 14
-            ],
+        $rows = [
+            ['id' => 1, 'ingredient_id' => 1, 'per_100g_energy_kcal' => 364.0, 'per_100g_protein_g' => 10.0, 'per_100g_fat_g' => 1.0, 'per_100g_carbs_g' => 76.0, 'per_100g_sugar_g' => 0.3, 'sodium_mg' => 2.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 2, 'ingredient_id' => 2, 'per_100g_energy_kcal' => 89.0, 'per_100g_protein_g' => 1.1, 'per_100g_fat_g' => 0.3, 'per_100g_carbs_g' => 23.0, 'per_100g_sugar_g' => 12.0, 'sodium_mg' => 1.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 3, 'ingredient_id' => 3, 'per_100g_energy_kcal' => 387.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 100.0, 'per_100g_sugar_g' => 100.0, 'sodium_mg' => 1.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 4, 'ingredient_id' => 4, 'per_100g_energy_kcal' => 155.0, 'per_100g_protein_g' => 13.0, 'per_100g_fat_g' => 11.0, 'per_100g_carbs_g' => 1.1, 'per_100g_sugar_g' => 1.1, 'sodium_mg' => 124.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 5, 'ingredient_id' => 5, 'per_100g_energy_kcal' => 717.0, 'per_100g_protein_g' => 0.9, 'per_100g_fat_g' => 81.0, 'per_100g_carbs_g' => 0.1, 'per_100g_sugar_g' => 0.1, 'sodium_mg' => 11.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 6, 'ingredient_id' => 6, 'per_100g_energy_kcal' => 53.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 28.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 11300.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-10 21:46:01'],
+            ['id' => 7, 'ingredient_id' => 7, 'per_100g_energy_kcal' => 0.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 38758.0, 'created_at' => '2025-10-10 21:46:01', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 8, 'ingredient_id' => 8, 'per_100g_energy_kcal' => 364.0, 'per_100g_protein_g' => 10.0, 'per_100g_fat_g' => 1.0, 'per_100g_carbs_g' => 76.0, 'per_100g_sugar_g' => 0.3, 'sodium_mg' => 2.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 9, 'ingredient_id' => 9, 'per_100g_energy_kcal' => 90.0, 'per_100g_protein_g' => 1.0, 'per_100g_fat_g' => 0.3, 'per_100g_carbs_g' => 23.0, 'per_100g_sugar_g' => 12.0, 'sodium_mg' => 1.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 10, 'ingredient_id' => 10, 'per_100g_energy_kcal' => 400.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 100.0, 'per_100g_sugar_g' => 100.0, 'sodium_mg' => 0.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 11, 'ingredient_id' => 11, 'per_100g_energy_kcal' => 155.0, 'per_100g_protein_g' => 13.0, 'per_100g_fat_g' => 11.0, 'per_100g_carbs_g' => 1.0, 'per_100g_sugar_g' => 0.5, 'sodium_mg' => 124.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 12, 'ingredient_id' => 12, 'per_100g_energy_kcal' => 717.0, 'per_100g_protein_g' => 0.9, 'per_100g_fat_g' => 81.0, 'per_100g_carbs_g' => 0.1, 'per_100g_sugar_g' => 0.1, 'sodium_mg' => 11.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 13, 'ingredient_id' => 13, 'per_100g_energy_kcal' => 53.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 28.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 11300.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 14, 'ingredient_id' => 14, 'per_100g_energy_kcal' => 0.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 38758.0, 'created_at' => '2025-10-10 21:46:28', 'updated_at' => '2025-10-10 21:46:28'],
+            ['id' => 15, 'ingredient_id' => 15, 'per_100g_energy_kcal' => 228.0, 'per_100g_protein_g' => 20.0, 'per_100g_fat_g' => 13.0, 'per_100g_carbs_g' => 58.0, 'per_100g_sugar_g' => 1.8, 'sodium_mg' => 21.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 16, 'ingredient_id' => 16, 'per_100g_energy_kcal' => 395.0, 'per_100g_protein_g' => 13.0, 'per_100g_fat_g' => 5.0, 'per_100g_carbs_g' => 70.0, 'per_100g_sugar_g' => 5.0, 'sodium_mg' => 800.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 17, 'ingredient_id' => 17, 'per_100g_energy_kcal' => 402.0, 'per_100g_protein_g' => 25.0, 'per_100g_fat_g' => 33.0, 'per_100g_carbs_g' => 1.3, 'per_100g_sugar_g' => 0.5, 'sodium_mg' => 620.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 18, 'ingredient_id' => 18, 'per_100g_energy_kcal' => 884.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 100.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 0.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 19, 'ingredient_id' => 19, 'per_100g_energy_kcal' => 87.0, 'per_100g_protein_g' => 1.9, 'per_100g_fat_g' => 0.1, 'per_100g_carbs_g' => 20.0, 'per_100g_sugar_g' => 0.8, 'sodium_mg' => 6.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 20, 'ingredient_id' => 20, 'per_100g_energy_kcal' => 325.0, 'per_100g_protein_g' => 40.0, 'per_100g_fat_g' => 7.0, 'per_100g_carbs_g' => 41.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 51.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 21, 'ingredient_id' => 21, 'per_100g_energy_kcal' => 290.0, 'per_100g_protein_g' => 58.0, 'per_100g_fat_g' => 4.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 210.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 22, 'ingredient_id' => 22, 'per_100g_energy_kcal' => 40.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 0.4, 'per_100g_carbs_g' => 9.0, 'per_100g_sugar_g' => 5.0, 'sodium_mg' => 7.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 23, 'ingredient_id' => 23, 'per_100g_energy_kcal' => 40.0, 'per_100g_protein_g' => 1.1, 'per_100g_fat_g' => 0.1, 'per_100g_carbs_g' => 9.0, 'per_100g_sugar_g' => 4.2, 'sodium_mg' => 4.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 24, 'ingredient_id' => 24, 'per_100g_energy_kcal' => 160.0, 'per_100g_protein_g' => 1.4, 'per_100g_fat_g' => 0.3, 'per_100g_carbs_g' => 38.0, 'per_100g_sugar_g' => 1.7, 'sodium_mg' => 14.0, 'created_at' => '2025-10-10 21:51:33', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 25, 'ingredient_id' => 25, 'per_100g_energy_kcal' => 364.0, 'per_100g_protein_g' => 10.0, 'per_100g_fat_g' => 1.0, 'per_100g_carbs_g' => 76.0, 'per_100g_sugar_g' => 0.3, 'sodium_mg' => 2.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 26, 'ingredient_id' => 26, 'per_100g_energy_kcal' => 90.0, 'per_100g_protein_g' => 1.0, 'per_100g_fat_g' => 0.3, 'per_100g_carbs_g' => 23.0, 'per_100g_sugar_g' => 12.0, 'sodium_mg' => 1.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 27, 'ingredient_id' => 27, 'per_100g_energy_kcal' => 400.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 100.0, 'per_100g_sugar_g' => 100.0, 'sodium_mg' => 0.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 28, 'ingredient_id' => 28, 'per_100g_energy_kcal' => 155.0, 'per_100g_protein_g' => 13.0, 'per_100g_fat_g' => 11.0, 'per_100g_carbs_g' => 1.0, 'per_100g_sugar_g' => 0.5, 'sodium_mg' => 124.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 29, 'ingredient_id' => 29, 'per_100g_energy_kcal' => 717.0, 'per_100g_protein_g' => 0.9, 'per_100g_fat_g' => 81.0, 'per_100g_carbs_g' => 0.1, 'per_100g_sugar_g' => 0.1, 'sodium_mg' => 11.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 30, 'ingredient_id' => 30, 'per_100g_energy_kcal' => 53.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 28.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 11300.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 31, 'ingredient_id' => 31, 'per_100g_energy_kcal' => 0.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 38758.0, 'created_at' => '2025-10-11 01:29:28', 'updated_at' => '2025-10-11 01:29:28'],
+            ['id' => 32, 'ingredient_id' => 36, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 33, 'ingredient_id' => 37, 'per_100g_energy_kcal' => 360.0, 'per_100g_protein_g' => 6.5, 'per_100g_fat_g' => 0.8, 'per_100g_carbs_g' => 80.0, 'per_100g_sugar_g' => 0.2, 'sodium_mg' => 1.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 34, 'ingredient_id' => 38, 'per_100g_energy_kcal' => 149.0, 'per_100g_protein_g' => 6.4, 'per_100g_fat_g' => 0.5, 'per_100g_carbs_g' => 33.0, 'per_100g_sugar_g' => 1.0, 'sodium_mg' => 17.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 35, 'ingredient_id' => 39, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 36, 'ingredient_id' => 40, 'per_100g_energy_kcal' => 239.0, 'per_100g_protein_g' => 27.0, 'per_100g_fat_g' => 14.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 80.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 37, 'ingredient_id' => 41, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 38, 'ingredient_id' => 42, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 39, 'ingredient_id' => 43, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 40, 'ingredient_id' => 44, 'per_100g_energy_kcal' => 0.0, 'per_100g_protein_g' => 0.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 0.0, 'created_at' => '2025-10-11 17:04:35', 'updated_at' => '2025-10-11 17:04:35'],
+            ['id' => 41, 'ingredient_id' => 45, 'per_100g_energy_kcal' => 193.0, 'per_100g_protein_g' => 20.3, 'per_100g_fat_g' => 10.8, 'per_100g_carbs_g' => 8.8, 'per_100g_sugar_g' => 1.3, 'sodium_mg' => 9.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 42, 'ingredient_id' => 46, 'per_100g_energy_kcal' => 120.0, 'per_100g_protein_g' => 4.0, 'per_100g_fat_g' => 0.0, 'per_100g_carbs_g' => 24.0, 'per_100g_sugar_g' => 16.0, 'sodium_mg' => 3000.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 43, 'ingredient_id' => 47, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 44, 'ingredient_id' => 48, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 45, 'ingredient_id' => 49, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 46, 'ingredient_id' => 50, 'per_100g_energy_kcal' => 340.0, 'per_100g_protein_g' => 12.0, 'per_100g_fat_g' => 1.2, 'per_100g_carbs_g' => 72.0, 'per_100g_sugar_g' => 1.0, 'sodium_mg' => 3.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 47, 'ingredient_id' => 51, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 48, 'ingredient_id' => 52, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 49, 'ingredient_id' => 53, 'per_100g_energy_kcal' => 250.0, 'per_100g_protein_g' => 26.0, 'per_100g_fat_g' => 15.0, 'per_100g_carbs_g' => 0.0, 'per_100g_sugar_g' => 0.0, 'sodium_mg' => 72.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 50, 'ingredient_id' => 54, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 51, 'ingredient_id' => 55, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 2.0, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 15.0, 'per_100g_sugar_g' => 3.0, 'sodium_mg' => 10.0, 'created_at' => '2025-10-11 17:04:36', 'updated_at' => '2025-10-11 17:04:36'],
+            ['id' => 53, 'ingredient_id' => 57, 'per_100g_energy_kcal' => 100.0, 'per_100g_protein_g' => 1.7, 'per_100g_fat_g' => 2.0, 'per_100g_carbs_g' => 6.1, 'per_100g_sugar_g' => 2.4, 'sodium_mg' => 1.6, 'created_at' => '2025-10-14 21:52:38', 'updated_at' => '2025-10-14 21:53:03'],
         ];
 
-        foreach ($nutritions as $name => $n) {
-            $ingredient = Ingredient::where('name', $name)->first();
-            if (!$ingredient) continue;
-
-            IngredientNutrition::updateOrCreate(
-                ['ingredient_id' => $ingredient->id],
-                [
-                    'per_100g_energy_kcal' => $n['energy'],
-                    'per_100g_protein_g' => $n['protein'],
-                    'per_100g_fat_g' => $n['fat'],
-                    'per_100g_saturated_fat_g' => $n['saturated_fat'],
-                    'per_100g_carbs_g' => $n['carbs'],
-                    'per_100g_sugar_g' => $n['sugar'],
-                    'sodium_mg' => $n['sodium'],
-                ]
-            );
+        foreach (array_chunk($rows, 100) as $chunk) {
+            DB::table('ingredient_nutritions')->insert($chunk);
         }
-
-        echo "✅ Ingredient nutrition data seeded successfully.\n";
     }
 }

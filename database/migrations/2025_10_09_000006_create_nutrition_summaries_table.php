@@ -12,6 +12,7 @@ return new class extends Migration {
             $t->decimal('per_serving_energy_kcal',10,2)->nullable();
             $t->decimal('per_serving_protein_g',10,2)->nullable();
             $t->decimal('per_serving_fat_g',10,2)->nullable();
+            $t->decimal('per_serving_saturated_fat_g',10,2)->nullable();
             $t->decimal('per_serving_carbs_g',10,2)->nullable();
             $t->decimal('per_serving_sugar_g',10,2)->nullable();
             $t->decimal('per_serving_sodium_mg',10,2)->nullable();

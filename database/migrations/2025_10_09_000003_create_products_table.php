@@ -13,7 +13,7 @@ return new class extends Migration {
             $t->text('description')->nullable();
             $t->decimal('net_weight', 10, 2)->nullable();
             $t->string('serving_size')->nullable();
-            $t->enum('status', ['draft','pending','validated'])->default('draft');
+            $t->enum('status', ['draft', 'submitted', 'approved', 'rejected'])->default('draft');
             $t->timestamps();
         });
     }
